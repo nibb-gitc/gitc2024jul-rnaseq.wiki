@@ -1,7 +1,7 @@
 ## 演習問題
 
 ### NGSの基礎 1, 2
-* [[ex101]] -- NGS基礎問題集 [Nishide](BIAS関係を削除、特にqsub関係)
+* [[ex101]] -- NGS基礎問題集 [Nishide] (BIAS関係を削除、特にqsub関係)
 * [[ex201]] -- IGVによる可視化 [Yamaguchi]
 * [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu]
 
