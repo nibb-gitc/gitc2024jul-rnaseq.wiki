@@ -50,12 +50,16 @@ man
 
 ## NGS基本フォーマット・基本ツールに関する宿題
 
-以下の問題資料中で空欄となっているデータフォーマット名を埋めて完成させて下さい。
+1. 以下の問題資料中で空欄となっているデータフォーマット名を埋めて完成させよ
 * [問題資料](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/documents/homework_ngsE.pdf)
 
 * 参考資料
     + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202402-unix/blob/main/textbook/4_format.pdf)
     + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc202402-unix/blob/main/textbook/5_ngs.pdf)
+
+2. RNA-seq解析ソフトウェア「bowtie2」と「samtools」はそれぞれ何の目的で使われるものか、下記の公式マニュアルを参照して理解しておくこと
+* [bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
+* [samtools](https://www.htslib.org/doc/samtools.html)
 
 ## IGV に関する宿題
 
