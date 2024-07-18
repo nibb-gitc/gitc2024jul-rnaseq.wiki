@@ -28,7 +28,7 @@ brew install cutadapt
 brew install sratoolkit
 brew install samtools
 brew install salmon
-brew install hisat2
+brew install hisat2　　#注意点あり
 brew install stringtie
 brew install gffcompare
 brew install blast
@@ -36,8 +36,14 @@ brew install diamond
 brew install wget
 ```
 
-brewでhisat2をインストールしても正常に動作しな場合は、下記のFAQのページを参考に対応ください。 <br>
-FAQ: https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/FAQ
+> [!Tip]
+> brewでhisat2をインストールしても正常に動作しな場合は、下記のFAQのページを参考に対応ください。 <br>
+   　FAQ: https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/FAQ
+
+> [!CAUTION]
+> hisat2は現時点でApple製M1,M2 チップに対応していません。今のところ解決策はありません。
+
+
 
 5. [stringtie](https://github.com/gpertea/stringtie) のページに行き、 ```prepDE.py``` をクリック、「Raw」ボタンを押してからブラウザの「ページを別名で保存」してダウンロードする。 ```prepDE.py3``` も同様にダウンロードしておく。
 または、
@@ -61,6 +67,9 @@ make release
 git clone https://github.com/TransDecoder/TransDecoder
 (cd TransDecoder)
 ```
+
+0. [Trinityrnaseq](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+* このアプリケーションはパソコンでの動作を推奨しませんのでインストールは不要です
 
 ### 以降のソフトのインストールはオプションとします。PCの容量等を確認して適宜インストールをお願いします。
 
@@ -132,6 +141,8 @@ export EGGNOG_DATA_DIR="${HOME}/eggnog-mapper-data"
 14. InterProScan　**80GBの空き容量が必要です**
 * インストール方法をここでは解説しません。
 * [Installation requirements](https://interproscan-docs.readthedocs.io/en/latest/InstallationRequirements.html) を見て余裕があればインストールしてみてください。
+
+
 
 
 
