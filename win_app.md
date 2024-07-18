@@ -91,9 +91,12 @@ git clone https://github.com/TransDecoder/TransDecoder
 tar zxvf sratoolkit.3.0.0-ubuntu64.tar.gz
 ```
 
+11. [Trinityrnaseq](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+* このアプリケーションはパソコンでの動作を推奨しませんのでインストールは不要です
+
 ### 以降のソフトのインストールはオプションとします。PCの容量等を確認して適宜インストールをお願いします。
 
-11. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBの空き容量が必要です**
+12. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBの空き容量が必要です**
 
 * 先にAugustusのインストール
 
@@ -122,24 +125,24 @@ python3 setup.py install
 * 上記まで完了した状態で、```~/busco/bin/busco``` が buscoのアプリケーションです
 
 
-14. [eggnog-mapper](http://eggnog-mapper.embl.de/) のインストール　**50GBの空き容量が必要です。**
+13. [eggnog-mapper](http://eggnog-mapper.embl.de/) のインストール　**50GBの空き容量が必要です。**
 * pip3 をインストール
 ```
 sudo apt install python3-pip
 ```
 
-15. pip3 で eggnog-mapper をインストール（依存関係にある numpy, biopython, psutil も自動でインストールされます）
+14. pip3 で eggnog-mapper をインストール（依存関係にある numpy, biopython, psutil も自動でインストールされます）
 ```
 pip3 install eggnog-mapper
 ```
 
-16. eggnog-mapper のデータを保存するディレクトリとして、```${HOME}/eggnog-mapper-data``` を作成し、環境変数 EGGNOG_DATA_DIR を設定
+15. eggnog-mapper のデータを保存するディレクトリとして、```${HOME}/eggnog-mapper-data``` を作成し、環境変数 EGGNOG_DATA_DIR を設定
 ```
 mkdir ${HOME}/eggnog-mapper-data
 export EGGNOG_DATA_DIR="${HOME}/eggnog-mapper-data"
 ```
 
-17. 以下のページから download_eggnog_data.py を保存して実行
+16. 以下のページから download_eggnog_data.py を保存して実行
 
 * https://raw.githubusercontent.com/eggnogdb/eggnog-mapper/master/download_eggnog_data.py
 
@@ -147,6 +150,6 @@ export EGGNOG_DATA_DIR="${HOME}/eggnog-mapper-data"
 python3 download_eggnog_data.py
 ```
 
-18. InterProScan　**80GBの空き容量が必要です**
+17. InterProScan　**80GBの空き容量が必要です**
 * インストール方法をここでは解説しません。
 * [Installation requirements](https://interproscan-docs.readthedocs.io/en/latest/InstallationRequirements.html) を見て余裕があればインストールしてみてください。
