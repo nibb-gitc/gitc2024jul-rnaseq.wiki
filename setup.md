@@ -34,7 +34,7 @@
         * rgl  (インストールできない時は先に Xquartz https://www.xquartz.org/ をインストールする(Mac))
         * Rtsne
         * umap<br>
-      * Bioconductor パッケージ (https://bioconductor.org/install/ を参照)：
+      * Bioconductor パッケージ (https://bioconductor.org/install/ も参照)：
         * edgeR
         * topGO
         * Rgraphviz
