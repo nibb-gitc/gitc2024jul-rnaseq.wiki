@@ -4,6 +4,7 @@
 * [[ex101]] -- NGS基礎問題集 [Nishide] (BIAS関係を削除、特にqsub関係)[重信レビュー中 7/23]
 * [[ex201]] -- IGVによる可視化 [Yamaguchi] [確認？]
 * [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu][確認？]
+* [[ex203]] -- IGVによる可視化 batch処理 [Yamaguchi] [確認？]
 
 ### RNA-seq基礎 3
 * [[ex301]] -- data import and visualization [shige][確認？]
@@ -36,6 +37,7 @@
 
 * [[case1]] -- transcript-based RNA-seq, pair-wise comparison. (salmon/edgeR )  [shige][確認？]
 * [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)  [Yamaguchi][確認？]
+* [[case2renew_trial]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)  [Yamaguchi][確認？]
 * [[case3]] -- transcript-based RNA-seq, multivariate analysis of three samples including clustering (salmon/edgeR )   [shige][確認？]
 * [[case4]] -- Annotate Trinity assembly using BLAST [shige][確認？]
 
