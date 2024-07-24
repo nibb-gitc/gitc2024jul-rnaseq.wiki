@@ -4,7 +4,7 @@
 * [[ex101]] -- NGS基礎問題集 [Nishide] (BIAS関係を削除、特にqsub関係)[重信レビュー中 7/23]
 * [[ex201]] -- IGVによる可視化 [Yamaguchi]
 * [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu][確認？]
-* [[ex203]] -- IGVによる可視化 batch処理 [Yamaguchi]
+* [[ex203]] -- IGVによる可視化 batch処理 [Yamaguchi][snapshotの出力場所を確認のこと]
 
 ### RNA-seq基礎 3
 * [[ex301]] -- data import and visualization [shige][確認？]
