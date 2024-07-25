@@ -37,6 +37,7 @@ SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hours�
 
 SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
 
+```
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
 SRR13253052.fastq  FASTQ   DNA   47,808,882  3,633,475,032       76       76       76  76  76  76        0   76   92.56   89.35  44.93
 SRR13253053.fastq  FASTQ   DNA   45,549,148  3,461,735,248       76       76       76  76  76  76        0   76   92.33   89.06  44.81
@@ -44,18 +45,21 @@ SRR13253054.fastq  FASTQ   DNA   42,558,181  3,234,421,756       76       76    
 SRR13253055.fastq  FASTQ   DNA   43,572,223  3,311,488,948       76       76       76  76  76  76        0   76   92.41   89.17  44.63
 SRR13253056.fastq  FASTQ   DNA   49,715,187  3,778,354,212       76       76       76  76  76  76        0   76    92.5   89.27  44.85
 SRR13253057.fastq  FASTQ   DNA   45,508,973  3,458,681,948       76       76       76  76  76  76        0   76   92.57   89.38  44.46
+```
 
 このままだとdata量が多すぎて処理に時間がかかりすぎるので、以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
 
 for file in *.fastq; do seqkit sample -n 10000000 "$file" -o "${file%.fastq}_10M.fastq"; done
 
 以下が得られる。
+```
 SRR13253052_10M.fastq
 SRR13253053_10M.fastq
 SRR13253054_10M.fastq
 SRR13253055_10M.fastq
 SRR13253056_10M.fastq
 SRR13253057_10M.fastq
+```
 
 これらのdataを用いて、cutadapt -> HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
 
