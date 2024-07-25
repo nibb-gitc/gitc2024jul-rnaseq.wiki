@@ -23,9 +23,9 @@ $ prefetch GSE163190
 ```
 これによりSRA codeごとのフォルダーが作成され、その中にSRAファイルが確認できる。
 
-個々のSRAファイルは以下、sratools fastq-dumpコマンドにより、fastqに変換出来る。
+個々のSRAファイルは以下、sratoolsのfastq-dumpコマンドにより、fastqに変換出来る。
 
-ここではSRR13253052.sraからSRR13253057までの6データをfastqにした。
+ここではSRR13253052からSRR13253057までの6データをfastqにした。
 
 ```
 $ fastq-dump SRR13253052.sra
@@ -44,7 +44,7 @@ SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hours�
 
 SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
 
-seqkit statsで以下のstatisticsであることが確認出来る。
+seqkit statsで以下のstatisticsが確認出来る。
 
 ```
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
@@ -76,7 +76,7 @@ SRR13253057_10M.fastq
 
 Input reads
 
-(ファイルは、~/gitc/data/KY/genome_base/case2_renewal　にある)
+(ファイルは、~/gitc/data/KY/genome_base/case2_renew　にある)
 
 
 * condition control(Pplus_Feplus39_hours) rep1　SRR13253052_10M.fastq
@@ -116,7 +116,7 @@ $ cd case2
 
 adapter配列の残存やシーケンスクオリティーの画一化のためにcutadaptにかける。
 
-ここでのオプション指定の意味は以下、参考程度に。
+オプションの意味は以下、参考に。
 -aでシーケンスリード3'側に位置するadapter配列を指定
 
 -q low quality baseの閾値
@@ -394,6 +394,10 @@ write.table(tmp$table, "de.cont.vs.Fe_deficiency.txt", sep="\t", quote=F)
 
 
 ## Links
+cutadapt
+
+https://cutadapt.readthedocs.io/en/stable/
+
 hisat2
 
 https://ccb.jhu.edu/software/hisat2/index.shtml
