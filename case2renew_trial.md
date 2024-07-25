@@ -1,18 +1,25 @@
 # Case study 2: Genome-based RNA-Seq pipeline
 
 本演習では以下Nature Communicationに掲載された論文の一部データを用いて行う。
+
 https://pubmed.ncbi.nlm.nih.gov/34893639
-本論文はアラビドプシスを用いた葉緑体逆行性シグナル伝達経路に関わる因子をGWAS(genome-wide association study)解析等の手法を駆使し明らかにしたものだが、その解析過程でFe欠乏処理における遺伝子発現変動を調べたRNA-Seqデータがある。
+
+本論文はアラビドプシスを用いた葉緑体逆行性シグナル(retrograde signaling)伝達経路に関わる因子をGWAS(genome-wide association study)解析等の手法を駆使し明らかにしたものだが、その解析過程でFe欠乏処理における遺伝子発現変動を調べたRNA-Seqデータがある。
 
 こちらの方で本論文に用いられたRNA-Seqデータを以下の流れで用意している。
+
 以下ncbiのGEO(Gene Expression Omnibus)のサイトより、
+
 https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163190
+
 SRA toolsのprefetchコマンドで関連データをまとめてダウンロード。
 
 $ prefetch GSE163190
 
 これによりSRA codeごとのフォルダーが作成され、その中にSRAファイルが確認できる。
+
 個々のSRAファイルは以下、sratools fastq-dumpコマンドにより、fastqに変換出来る。
+
 ここではSRR13253052.sraからSRR13253057までの6データをfastqにした。
 
 $ fastq-dump SRR13253052.sra
@@ -23,8 +30,11 @@ $ fastq-dump SRR13253056.sra
 $ fastq-dump SRR13253057.sra
 
 以下のfastqファイルが得られる。
+
 76baseのsingle readのデータである。
+
 SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hoursの条件 3反復。
+
 SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
 
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
