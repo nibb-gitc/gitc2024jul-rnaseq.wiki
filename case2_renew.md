@@ -209,8 +209,7 @@ $multiqc -d .
 ```
 で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
 https://multiqc.info/docs/#hisat2
-
-![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
+![WSB000011](https://github.com/user-attachments/assets/5d6c8c97-e090-41bf-ba37-48c8c498e104)
 
 
 ## Convert SAM to BAM
