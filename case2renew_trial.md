@@ -1,32 +1,76 @@
 # Case study 2: Genome-based RNA-Seq pipeline
 
-アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）でそれぞれsampling duplicateを３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスしたものを事前にpre-processing (cutadapt処理済)している。
+本演習では以下Nature Communicationに掲載された論文の一部データを用いて行う。
+https://pubmed.ncbi.nlm.nih.gov/34893639
+本論文はアラビドプシスを用いた葉緑体逆行性シグナル伝達経路に関わる因子をGWAS(genome-wide association study)解析等の手法を駆使し明らかにしたものだが、その解析過程でFe欠乏処理における遺伝子発現変動を調べたRNA-Seqデータがある。
 
-これらのdataを用いて、HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
+こちらの方で本論文に用いられたRNA-Seqデータを以下の流れで用意している。
+以下ncbiのGEO(Gene Expression Omnibus)のサイトより、
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163190
+SRA toolsのprefetchコマンドで関連データをまとめてダウンロード。
 
-マッピング結果をIGVで可視化し、DEGを確認せよ。
+$ prefetch GSE163190
+
+これによりSRA codeごとのフォルダーが作成され、その中にSRAファイルが確認できる。
+個々のSRAファイルは以下、sratools fastq-dumpコマンドにより、fastqに変換出来る。
+ここではSRR13253052.sraからSRR13253057までの6データをfastqにした。
+
+$ fastq-dump SRR13253052.sra
+$ fastq-dump SRR13253053.sra
+$ fastq-dump SRR13253054.sra
+$ fastq-dump SRR13253055.sra
+$ fastq-dump SRR13253056.sra
+$ fastq-dump SRR13253057.sra
+
+以下のfastqファイルが得られる。
+76baseのsingle readのデータである。
+SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hoursの条件 3反復。
+SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
+
+file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
+SRR13253052.fastq  FASTQ   DNA   47,808,882  3,633,475,032       76       76       76  76  76  76        0   76   92.56   89.35  44.93
+SRR13253053.fastq  FASTQ   DNA   45,549,148  3,461,735,248       76       76       76  76  76  76        0   76   92.33   89.06  44.81
+SRR13253054.fastq  FASTQ   DNA   42,558,181  3,234,421,756       76       76       76  76  76  76        0   76    92.5   89.28  44.67
+SRR13253055.fastq  FASTQ   DNA   43,572,223  3,311,488,948       76       76       76  76  76  76        0   76   92.41   89.17  44.63
+SRR13253056.fastq  FASTQ   DNA   49,715,187  3,778,354,212       76       76       76  76  76  76        0   76    92.5   89.27  44.85
+SRR13253057.fastq  FASTQ   DNA   45,508,973  3,458,681,948       76       76       76  76  76  76        0   76   92.57   89.38  44.46
+
+このままだとdata量が多すぎて処理に時間がかかりすぎるので、以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
+
+for file in *.fastq; do seqkit sample -n 10000000 "$file" -o "${file%.fastq}_10M.fastq"; done
+
+以下が得られる。
+SRR13253052_10M.fastq
+SRR13253053_10M.fastq
+SRR13253054_10M.fastq
+SRR13253055_10M.fastq
+SRR13253056_10M.fastq
+SRR13253057_10M.fastq
+
+これらのdataを用いて、cutadapt -> HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
 
 ## Data
 
 Input reads
 
-(ファイルは、~/gitc/data/KY/genome_base/　にある)
+(ファイルは、~/gitc/data/KY/genome_base/case2_renewal　にある)
 
-* condition Dark, rep#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
-* condition Dark, rep#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
-* condition Dark, rep#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
-* condition Light, rep#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
-* condition Light, rep#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
-* condition Light, rep#3: 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
+
+* condition control(Pplus_Feplus39_hours) rep1　SRR13253052_10M.fastq
+* condition control(Pplus_Feplus39_hours) rep2　SRR13253053_10M.fastq
+* condition control(Pplus_Feplus39_hours) rep3　SRR13253054_10M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep1　SRR13253055_10M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep2　SRR13253056_10M.fastq
+* condition Fe deficiency (Pplus_Feminus_39hours) rep3　SRR13253057_10M.fastq
 
 Reference
 
 * genome sequence: genome.fa
 * gene annotation: genes.gtf
-* gene annotation: genes_except_chr5.gtf (genes.gtfからchr5上の情報を除いたもの)
 
 Software
 
+* cutadapt (installed)
 * hisat2 (installed)
 * stringtie (installed)
 * samtools (installed)
