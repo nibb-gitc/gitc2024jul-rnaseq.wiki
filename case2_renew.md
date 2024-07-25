@@ -6,7 +6,10 @@ https://pubmed.ncbi.nlm.nih.gov/34893639
 
 本論文はアラビドプシスを用いた葉緑体逆行性シグナル(retrograde signaling)伝達経路に関わる因子をGWAS(genome-wide association study)解析等の手法を駆使し明らかにしたものだが、その解析過程でFe欠乏処理における遺伝子発現変動を調べたRNA-Seqデータがある。
 
-こちらの方で本論文に用いられたRNA-Seqデータを以下の流れで用意している。
+以下、論文から抜粋するがFe欠乏処理によってクロロシスを生じる。
+![WSB000009](https://github.com/user-attachments/assets/ad5e8bdc-69dc-4cf2-b3bb-30a5d6a1419f)
+
+本論文に用いられたRNA-Seqデータの一部を以下の流れで用意した。
 
 以下ncbiのGEO(Gene Expression Omnibus)のサイトより、
 
@@ -51,7 +54,7 @@ SRR13253056.fastq  FASTQ   DNA   49,715,187  3,778,354,212       76       76    
 SRR13253057.fastq  FASTQ   DNA   45,508,973  3,458,681,948       76       76       76  76  76  76        0   76   92.57   89.38  44.46
 ```
 
-このままだとdata量が多すぎて処理に時間がかかりすぎるので、以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
+このままだとdata量が多く解析時間がかかるので、今回は以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
 ```
 for file in *.fastq; do seqkit sample -n 10000000 "$file" -o "${file%.fastq}_10M.fastq"; done
 ```
