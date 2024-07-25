@@ -8,6 +8,8 @@ https://pubmed.ncbi.nlm.nih.gov/34893639
 
 以下、論文から抜粋するがFe欠乏処理によってクロロシスを生じる。
 ![WSB000009](https://github.com/user-attachments/assets/ad5e8bdc-69dc-4cf2-b3bb-30a5d6a1419f)
+<img src="https://github.com/user-attachments/assets/ad5e8bdc-69dc-4cf2-b3bb-30a5d6a1419f" alt="WSB000009" width="20%">
+
 
 本論文に用いられたRNA-Seqデータの一部を以下の流れで用意した。
 
