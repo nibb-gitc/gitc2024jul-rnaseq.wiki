@@ -39,6 +39,8 @@ SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hours�
 
 SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
 
+seqkit statsで以下のstatisticsであることが確認出来る。
+
 ```
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
 SRR13253052.fastq  FASTQ   DNA   47,808,882  3,633,475,032       76       76       76  76  76  76        0   76   92.56   89.35  44.93
@@ -98,21 +100,62 @@ Software
 
 case2 ディレクトリをつくり、以下の解析はその下で作業しよう。
 
+ファイルを指定する際は、適宜ファイルのある場所のディレクトリーが正しいか確認
+
 ```
 $ mkdir case2
 $ cd case2
 ```
 
-### Sequence reads
+### preprocessing
 
-''less'' などのコマンドで、 2D_rep1_R1.fastq の内容を確認する。
+adapter配列の残存やシーケンスクオリティーの画一化のためにcutadaptにかける。
 
-qualityを確認するなら以下も有効な情報が得られる。
-seqkit stats -a *.fastq
+ここでのオプション指定の意味は以下、参考程度に。
+-aでシーケンスリード3'側に位置するadapter配列を指定
 
-注）Pre-processing済みであることが分かる。
+-q low quality baseの閾値
 
+-O 偶然一致によるトリミングを回避するためのオーバーラップ最小値
 
+--minimum-lengthでトリミングにより指定長より短くなったリードは捨てる（paired end readの場合はpaired endごと捨てる)
+
+-o 出力ファイル名
+
+```
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253052.fastq.clnq_30_7_50.fastq SRR13253052_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253053.fastq.clnq_30_7_50.fastq SRR13253053_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253054.fastq.clnq_30_7_50.fastq SRR13253054_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253055.fastq.clnq_30_7_50.fastq SRR13253055_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253056.fastq.clnq_30_7_50.fastq SRR13253056_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253057.fastq.clnq_30_7_50.fastq SRR13253057_10M.fastq
+```
+
+参考）以下のシェルスクリプトでフォルダー内にある全fastqファイルを対象にcutadaptにかけられる。
+```
+IDX_CONS=AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+QV=30
+O=7
+MINCUT=50
+
+for j in *.fastq
+
+do
+
+k=`echo $j|sed -e 's/.fastq//'`
+
+INPUT1=$k.fastq
+
+OUTPUT1=$INPUT1\.clnq_$QV\_$O\_$MINCUT.fastq
+
+cutadapt \
+-q $QV \
+-O $O \
+-a $IDX_CONS \
+--minimum-length $MINCUT \
+-o $OUTPUT1 \
+$INPUT1
+```
 
 ## Mapping with hisat2
 
@@ -126,17 +169,17 @@ hisat2-build ../genome.fa genome
 
 
 ```
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253052.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 他の５つも同様に。
 
 ```
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep2_R1.fastq -2 ../2D_rep2_R2.fastq -S 2D_rep2.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep3_R1.fastq -2 ../2D_rep3_R2.fastq -S 2D_rep3.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep1_R1.fastq -2 ../2D2L_rep1_R2.fastq -S 2D2L_rep1.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep2_R1.fastq -2 ../2D2L_rep2_R2.fastq -S 2D2L_rep2.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep3_R1.fastq -2 ../2D2L_rep3_R2.fastq -S 2D2L_rep3.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253053.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253054.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253055.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253056.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253057.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
 ```
 
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
@@ -146,10 +189,11 @@ $ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep3_R1.fastq -2 ../2D2L_rep3_R2.fastq 
 hisat2実行時にmappning stats情報がreportされる。これは記録しておくとよい。
 
 あるいは以下、--new-summary --summary-fileのオプションを付けておくと、mappning stats情報が指定するファイルに出力される。
+
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file ../2D_rep1.summary -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.sunnary -x genome -U SRR13253052.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 ### Hisat2 stats summarize (参考）
@@ -167,11 +211,11 @@ https://multiqc.info/docs/#hisat2
 ## Convert SAM to BAM
 
 ```
-samtools sort -@ 4 -o 2D_rep1.sorted.bam  2D_rep1.sam
-samtools index 2D_rep1.sorted.bam
+samtools sort -@ 4 -o SRR13253052.sorted.bam  SRR13253052.sam
+samtools index SRR13253052.sorted.bam
 ```
 
-他の５つも同様。ちなみに、シェルスクリプトで６つ自動で処理するには以下のようにする。
+他の５つも同様。これもシェルスクリプトで６つ自動で処理するには以下のようにする。
 ```bash
 for f in *sam
 do 
@@ -184,65 +228,43 @@ do
 done
 ```
 
-
-### IGV
-
-IGV で可視化。
-
-1. 手元のマシンに全ての ```sorted.bam``` を ```scp``` コマンドで転送してくること。
-
-1. IGVを立上げる。
-
-1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...``` 
-で ```genes.gtf``` を選択
-
-1. ```File > Load from File ...``` で作製した ```.sorted.bam``` を読み込む
-
-1. 適当にズームアップする。
-
-
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
-
-
-
-
 ## Transcript assembly and quantification with StringTie
-ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
+ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルに加え、新規な遺伝子の発見もおこなう。
 ```
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
 
-less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
+less コマンドでstringtie_count_no_e/SRR13253052/SRR13253052.gtf 等gtfの中身を確認しておく。
 
 出力されたgtfファイルのリストを作成
 sample.list
 ```
-stringtie_count_no_e/2D_rep1/2D_rep1.gtf
-stringtie_count_no_e/2D_rep2/2D_rep2.gtf
-stringtie_count_no_e/2D_rep3/2D_rep3.gtf
-stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
-stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
-stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
+stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
-ここではcommand user interfaceで以下の流れで作製
+ここではcommand user interfaceで以下の流れで作製（環境に合わせディレクトリーの指定に間違いがないか注意)
 ```
 emacs sample.list
-stringtie_count_no_e/2D_rep1/2D_rep1.gtf
-stringtie_count_no_e/2D_rep2/2D_rep2.gtf
-stringtie_count_no_e/2D_rep3/2D_rep3.gtf
-stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
-stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
-stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
+stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 C-x C-c　←ctrlキーを押しながらxおよびc
 y ←で確認
 ```
 
-元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
+元のgene.gtfファイルに加え、新規に見出されたgtfがmergeされたgtfファイルが出力される。
 
 ```
 stringtie --merge -p 4 -G ../genes.gtf -o stringtie_merged_no_e.gtf sample.list
@@ -255,49 +277,49 @@ gffcompareを使って、stringtie mergeによって追加されたgtf情報を�
 ```
 gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
 ```
-merged.statsを見る、以下新規に229のexonが見出されている。
+merged.statsを見る、以下新規に1790のexonが見出されている。
 ```
-# gffcompare v0.12.6 | Command line was:
-#gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
+# gffcompare v0.12.2 | Command line was:
+#gffcompare -r genes.gtf -o 10M_merged_compare stringtie_merged_no_e.gtf
 #
 
 #= Summary for dataset: stringtie_merged_no_e.gtf 
-#     Query mRNAs :   44126 in   33311 loci  (32630 multi-exon transcripts)
-#            (7113 multi-transcript loci, ~1.3 transcripts per locus)
+#     Query mRNAs :   54356 in   32992 loci  (42741 multi-exon transcripts)
+#            (10303 multi-transcript loci, ~1.6 transcripts per locus)
 # Reference mRNAs :   41611 in   33350 loci  (30130 multi-exon)
-# Super-loci w/ reference transcripts:    33274
+# Super-loci w/ reference transcripts:    32800
 #-----------------| Sensitivity | Precision  |
-        Base level:   100.0     |    99.5    |
-        Exon level:    99.6     |    97.5    |
-      Intron level:   100.0     |    99.1    |
-Intron chain level:   100.0     |    92.3    |
-  Transcript level:    99.9     |    94.2    |
-       Locus level:    99.9     |    99.8    |
+        Base level:   100.0     |    97.5    |
+        Exon level:    99.0     |    89.5    |
+      Intron level:   100.0     |    93.4    |
+Intron chain level:   100.0     |    70.5    |
+  Transcript level:    99.8     |    76.4    |
+       Locus level:    99.9     |    99.3    |
 
      Matching intron chains:   30127
-       Matching transcripts:   41551
-              Matching loci:   33321
+       Matching transcripts:   41536
+              Matching loci:   33313
 
-          Missed exons:       0/169268  (  0.0%)
-           Novel exons:     229/171803  (  0.1%)
-        Missed introns:       0/127896  (  0.0%)
-         Novel introns:     232/129089  (  0.2%)
-           Missed loci:       0/33350   (  0.0%)
-            Novel loci:      37/33311   (  0.1%)
+          Missed exons:       0/169268	(  0.0%)
+           Novel exons:    1790/190560	(  0.9%)
+        Missed introns:       0/127896	(  0.0%)
+         Novel introns:    1990/136988	(  1.5%)
+           Missed loci:       0/33350	(  0.0%)
+            Novel loci:     192/32992	(  0.6%)
 
- Total union super-loci across all input datasets: 33311 
-44126 out of 44126 consensus transcripts written in merged.annotated.gtf (0 discarded as redundant)
+ Total union super-loci across all input datasets: 32992 
+54356 out of 54356 consensus transcripts written in 10M_merged_compare.annotated.gtf (0 discarded as redundant)
 ```
 
 ## Transcript quantification with StringTie
 再度、この新しいgtfファイルをrefとして、今度は-eを付加してカウントさせる。
 ```
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
 
 ## Build count matrix
@@ -318,13 +340,28 @@ less コマンドで確認
 > library(edgeR)
 > dat <- read.csv("gene_count_matrix.csv",row.names=1)
 > head(dat)
-                    X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
-MSTRG.1|ARV1                 8          8          4        5        0       19
-AT1G01060|LHY                3          3          0        0        0        4
-AT1G01070|AT1G01070         11          9          4        0        0        0
-MSTRG.6|DCL1                36         18         22       24       42       18
-MSTRG.6|MIR838A              0          0          1        0        0        0
-MSTRG.7|AtPPa1              67         70         54       45       33       25
+> head(dat)
+                  SRR13253052_genome SRR13253053_genome SRR13253054_genome SRR13253055_genome
+MSTRG.2                            0                  0                  0                  0
+MSTRG.2|ANAC001                   38                 37                 39                 29
+MSTRG.1|NGA3                      65                 65                 81                 60
+MSTRG.3|ARV1                      48                  0                  0                 70
+MSTRG.3                           56                 98                 95                 51
+MSTRG.5|AT1G01070                 64                 44                 45                 26
+                  SRR13253056_genome SRR13253057_genome SRR13253058_genome SRR13253059_genome
+MSTRG.2                            0                 17                  0                  0
+MSTRG.2|ANAC001                   32                 26                 29                 36
+MSTRG.1|NGA3                      67                 65                 53                 50
+MSTRG.3|ARV1                      32                 50                 16                  0
+MSTRG.3                           68                 51                111                 72
+MSTRG.5|AT1G01070                 39                 23                 25                 25
+                  SRR13253060_genome
+MSTRG.2                            0
+MSTRG.2|ANAC001                   35
+MSTRG.1|NGA3                      61
+MSTRG.3|ARV1                      12
+MSTRG.3                           96
+MSTRG.5|AT1G01070                 28
 
 group <- c(rep("2D2L", 3), rep("2D", 3))
 D <- DGEList(dat, group=group)
