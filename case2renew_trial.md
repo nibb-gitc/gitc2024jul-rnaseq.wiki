@@ -13,21 +13,23 @@ https://pubmed.ncbi.nlm.nih.gov/34893639
 https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE163190
 
 SRA toolsのprefetchコマンドで関連データをまとめてダウンロード。
-
+```
 $ prefetch GSE163190
-
+```
 これによりSRA codeごとのフォルダーが作成され、その中にSRAファイルが確認できる。
 
 個々のSRAファイルは以下、sratools fastq-dumpコマンドにより、fastqに変換出来る。
 
 ここではSRR13253052.sraからSRR13253057までの6データをfastqにした。
 
+```
 $ fastq-dump SRR13253052.sra
 $ fastq-dump SRR13253053.sra
 $ fastq-dump SRR13253054.sra
 $ fastq-dump SRR13253055.sra
 $ fastq-dump SRR13253056.sra
 $ fastq-dump SRR13253057.sra
+```
 
 以下のfastqファイルが得られる。
 
@@ -48,9 +50,9 @@ SRR13253057.fastq  FASTQ   DNA   45,508,973  3,458,681,948       76       76    
 ```
 
 このままだとdata量が多すぎて処理に時間がかかりすぎるので、以下seqkitを用いたシェルスクリプトでフォルダー内にある各fastqファイルを10M readとなるようサンプリングした。
-
+```
 for file in *.fastq; do seqkit sample -n 10000000 "$file" -o "${file%.fastq}_10M.fastq"; done
-
+```
 以下が得られる。
 ```
 SRR13253052_10M.fastq
