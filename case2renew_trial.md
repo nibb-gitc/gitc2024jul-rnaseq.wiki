@@ -340,7 +340,6 @@ less コマンドで確認
 > library(edgeR)
 > dat <- read.csv("gene_count_matrix.csv",row.names=1)
 > head(dat)
-> head(dat)
                   SRR13253052_genome SRR13253053_genome SRR13253054_genome SRR13253055_genome
 MSTRG.2                            0                  0                  0                  0
 MSTRG.2|ANAC001                   38                 37                 39                 29
@@ -348,44 +347,38 @@ MSTRG.1|NGA3                      65                 65                 81      
 MSTRG.3|ARV1                      48                  0                  0                 70
 MSTRG.3                           56                 98                 95                 51
 MSTRG.5|AT1G01070                 64                 44                 45                 26
-                  SRR13253056_genome SRR13253057_genome SRR13253058_genome SRR13253059_genome
-MSTRG.2                            0                 17                  0                  0
-MSTRG.2|ANAC001                   32                 26                 29                 36
-MSTRG.1|NGA3                      67                 65                 53                 50
-MSTRG.3|ARV1                      32                 50                 16                  0
-MSTRG.3                           68                 51                111                 72
-MSTRG.5|AT1G01070                 39                 23                 25                 25
-                  SRR13253060_genome
-MSTRG.2                            0
-MSTRG.2|ANAC001                   35
-MSTRG.1|NGA3                      61
-MSTRG.3|ARV1                      12
-MSTRG.3                           96
-MSTRG.5|AT1G01070                 28
+                  SRR13253056_genome SRR13253057_genome
+MSTRG.2                            0                 17
+MSTRG.2|ANAC001                   32                 26
+MSTRG.1|NGA3                      67                 65
+MSTRG.3|ARV1                      32                 50
+MSTRG.3                           68                 51
+MSTRG.5|AT1G01070                 39                 23
 
-group <- c(rep("2D2L", 3), rep("2D", 3))
+group <- c(rep("cont", 3), rep("Fe_deficiency", 3))
 D <- DGEList(dat, group=group)
 D <- calcNormFactors(D)
 D <- estimateCommonDisp(D)
 D <- estimateTagwiseDisp(D)
 
-> de.2D.vs.2D2L <- exactTest(D, pair=c("2D", "2D2L"))
-> topTags(de.2D.vs.2D2L)
-Comparison of groups:  2D2L-2D 
-                        logFC    logCPM       PValue          FDR
-MSTRG.6096|LHB1B1   10.403846 10.606981 1.797278e-71 6.416821e-67
-MSTRG.16054|PORA   -12.884845  9.322153 2.861336e-65 5.107913e-61
-MSTRG.4846|AGT1     13.052784  9.491300 2.999409e-63 3.569597e-59
-MSTRG.1971|AB165     8.280229 10.313082 7.898897e-62 7.050358e-58
-MSTRG.16091|THI1     6.920644 10.675690 6.906838e-57 4.931897e-53
-MSTRG.1364|ATLFNR2  12.134788  8.578639 6.279815e-56 3.294726e-52
-MSTRG.8665|ICL      -6.486209 11.514574 6.459705e-56 3.294726e-52
-MSTRG.11196|XTR7    -6.249156  9.324708 4.418952e-53 1.972123e-49
-MSTRG.6393|LTP2     -5.451952 11.454657 5.350753e-53 2.122644e-49
-MSTRG.9927|LHCA1     5.237290 11.382122 2.425320e-50 8.659121e-47
+de.cont.vs.Fe_deficiency <- exactTest(D, pair=c("cont", "Fe_deficiency"))
+topTags(de.cont.vs.Fe_deficiency)
 
-> tmp <- topTags(de.2D.vs.2D2L, n=nrow(de.2D.vs.2D2L))
-> write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
+Comparison of groups:  Fe_deficiency-cont 
+                           logFC   logCPM       PValue          FDR
+MSTRG.14833|FER1      -10.660088 6.644828 1.690845e-30 6.917078e-26
+MSTRG.16046|ENH1       -3.930730 7.078697 1.224336e-21 2.504317e-17
+MSTRG.17948|AT5G51720  -5.859652 5.305329 2.593611e-21 3.536734e-17
+MSTRG.8979             11.286069 4.137391 9.247512e-20 9.457662e-16
+MSTRG.15727           -11.094253 3.947351 2.528928e-18 2.069118e-14
+MSTRG.4248|ATTAP1     -11.137358 3.989875 3.909497e-18 2.665560e-14
+MSTRG.436             -11.073557 3.926938 1.990701e-17 1.163394e-13
+MSTRG.14833            -4.146941 5.660047 8.751456e-17 4.475166e-13
+MSTRG.3424|HEMA1       -3.498131 6.851276 2.111506e-16 9.597733e-13
+MSTRG.8201|AT3G02480   10.868772 3.726127 6.311043e-16 2.581785e-12
+
+tmp <- topTags(de.cont.vs.Fe_deficiency, n=nrow(de.cont.vs.Fe_deficiency))
+write.table(tmp$table, "de.cont.vs.Fe_deficiency.txt", sep="\t", quote=F)
 ```
 
 
