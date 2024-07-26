@@ -22,7 +22,8 @@
 
 ## 講義資料
 
-カラー版PDF(正常に表示されない場合はダウンロードしてご覧ください)
+カラー版PDF(正常に表示されない場合はダウンロードしてご覧ください)\
+(7/26 11:30追記) 0,3,4,6を除く資料をアップロードしました
 
 * [[演習環境への移動(Move to an exercise environment)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/documents/%E6%BC%94%E7%BF%92%E7%92%B0%E5%A2%83%E3%81%B8%E3%81%AE%E7%A7%BB%E5%8B%95.pdf]]
 * 0. [[Introduction|]]
