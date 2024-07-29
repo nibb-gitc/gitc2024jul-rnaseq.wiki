@@ -2,7 +2,7 @@
 
 ### NGSの基礎 1, 2
 * [[ex101]] -- NGS基礎問題集 [Nishide] (BIAS関係を削除、特にqsub関係)[重信レビュー中 7/23]
-* [[ex201]] -- IGVによる可視化 [Yamaguchi]
+* [[ex201]] -- IGVによる可視化 [Yamaguchi][確認済]
 * [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu][確認？]
 * [[ex203]] -- IGVによる可視化 batch処理 [Yamaguchi][snapshotの出力場所を確認のこと]
 
@@ -15,7 +15,7 @@
 * [[ex401]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [shige][確認？]
 * [[ex402.v2]] -- edgeR: Differential expression analysis (classic) [shige][確認？]
 * [[ex403.v2]] -- [advanced] edgeR (linear model) [shige][確認？]
-* [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi][確認？]
+* [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi][確認済]
 
 ### 多変量解析 6
 * [[ex601]] -- 階層クラスタリング、PCA [Sato][確認？]
@@ -37,7 +37,7 @@
 
 * [[case1]] -- transcript-based RNA-seq, pair-wise comparison. (salmon/edgeR )  [shige][確認？]
 * ~~[[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)  [Yamaguchi][確認？]~~
-* [[case2_renew]] -- genome-based RNA-seq analysis (Cutadapt/HISAT2/StringTie/edgeR workflow)  [Yamaguchi]
+* [[case2_renew]] -- genome-based RNA-seq analysis (Cutadapt/HISAT2/StringTie/edgeR workflow)  [Yamaguchi][確認済]
 * [[case3]] -- transcript-based RNA-seq, multivariate analysis of three samples including clustering (salmon/edgeR )   [shige][確認？]
 * [[case4]] -- Annotate Trinity assembly using BLAST [shige][確認？]
 
