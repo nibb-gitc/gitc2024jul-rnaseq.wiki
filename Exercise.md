@@ -19,9 +19,9 @@
 
 ### 多変量解析 6
 * [[ex601]] -- 階層クラスタリング、PCA [Sato][確認済]
-* [[ex602]] -- MDSによる可視化　[Sato][確認？]
-* [[ex603]] -- k-means法による次元圧縮　[Sato][確認？]
-* [[ex604]] -- t-SNE, UMAP [Sato][確認？]
+* [[ex602]] -- MDSによる可視化　[Sato][確認済]
+* [[ex603]] -- k-means法による次元圧縮　[Sato][確認済]
+* [[ex604]] -- t-SNE, UMAP [Sato][確認済]
 
 ### RNA-seq解析パイプライン _de_ _novo_ 7
 * [[ex701]] -- Trinity _de_ _novo_ assembly [shige][確認？]
