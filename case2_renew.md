@@ -100,18 +100,6 @@ Software
 * edgeR (installed)
 * multiqc (installed)
 
-## Setup
-### Setup environment
-
-case2 ディレクトリをつくり、以下の解析はその下で作業しよう。
-
-ファイルを指定する際は、適宜ファイルのある場所のディレクトリーが正しいか確認
-
-```
-$ mkdir case2
-$ cd case2
-```
-
 ### preprocessing
 
 adapter配列の残存やシーケンスクオリティーの画一化のためにcutadaptにかける。
@@ -128,12 +116,12 @@ adapter配列の残存やシーケンスクオリティーの画一化のため�
 -o 出力ファイル名
 
 ```
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253052.fastq.clnq_30_7_50.fastq SRR13253052_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253053.fastq.clnq_30_7_50.fastq SRR13253053_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253054.fastq.clnq_30_7_50.fastq SRR13253054_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253055.fastq.clnq_30_7_50.fastq SRR13253055_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253056.fastq.clnq_30_7_50.fastq SRR13253056_10M.fastq
-cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253057.fastq.clnq_30_7_50.fastq SRR13253057_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253052_10M.fastq.clnq_30_7_50.fastq SRR13253052_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253053_10M.fastq.clnq_30_7_50.fastq SRR13253053_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253054_10M.fastq.clnq_30_7_50.fastq SRR13253054_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253055_10M.fastq.clnq_30_7_50.fastq SRR13253055_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253056_10M.fastq.clnq_30_7_50.fastq SRR13253056_10M.fastq
+cutadapt -q 30 -O 7 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --minimum-length 50 -o SRR13253057_10M.fastq.clnq_30_7_50.fastq SRR13253057_10M.fastq
 ```
 
 参考）以下のシェルスクリプトでフォルダー内にある全fastqファイルを対象にcutadaptにかけられる。
@@ -169,24 +157,24 @@ done
 ### Build hisat2 index from reference genome
 
 ```
-hisat2-build ../genome.fa genome
+hisat2-build genome.fa genome
 ```
 
 ### Run hisat2
 
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253052.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253052_10M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 他の５つも同様に。
 
 ```
-$ hisat2 -p 4 --dta -x genome -U SRR13253053.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253054.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253055.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253056.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
-$ hisat2 -p 4 --dta -x genome -U SRR13253057.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253053_10M.fastq.clnq_30_7_50.fastq -S SRR13253053.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253054_10M.fastq.clnq_30_7_50.fastq -S SRR13253054.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253055_10M.fastq.clnq_30_7_50.fastq -S SRR13253055.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253056_10M.fastq.clnq_30_7_50.fastq -S SRR13253056.sam
+$ hisat2 -p 4 --dta -x genome -U SRR13253057_10M.fastq.clnq_30_7_50.fastq -S SRR13253057.sam
 ```
 
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
@@ -200,7 +188,7 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.sunnary -x genome -U SRR13253052.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
+$ hisat2 -p 4 --dta --new-summary --summary-file SRR13253052.summary -x genome -U SRR13253052_10M.fastq.clnq_30_7_50.fastq -S SRR13253052.sam
 ```
 
 ### Hisat2 stats summarize (参考）
@@ -237,12 +225,12 @@ done
 ## Transcript assembly and quantification with StringTie
 ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルに加え、新規な遺伝子の発見もおこなう。
 ```
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253052/SRR13253052.gtf SRR13253052.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253053/SRR13253053.gtf SRR13253053.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253054/SRR13253054.gtf SRR13253054.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253055/SRR13253055.gtf SRR13253055.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253056/SRR13253056.gtf SRR13253056.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/SRR13253057/SRR13253057.gtf SRR13253057.sorted.bam
 ```
 
 less コマンドでstringtie_count_no_e/SRR13253052/SRR13253052.gtf 等gtfの中身を確認しておく。
@@ -273,7 +261,7 @@ y ←で確認
 元のgene.gtfファイルに加え、新規に見出されたgtfがmergeされたgtfファイルが出力される。
 
 ```
-stringtie --merge -p 4 -G ../genes.gtf -o stringtie_merged_no_e.gtf sample.list
+stringtie --merge -p 4 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
 
 ```
 ## Inspect new anntation
@@ -281,7 +269,7 @@ stringtie --merge -p 4 -G ../genes.gtf -o stringtie_merged_no_e.gtf sample.list
 gffcompareを使って、stringtie mergeによって追加されたgtf情報を確認
 
 ```
-gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
+gffcompare -r genes.gtf -o 10M_merged_compare stringtie_merged_no_e.gtf
 ```
 merged.statsを見る、以下新規に1790のexonが見出されている。
 ```
