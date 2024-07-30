@@ -1,3 +1,25 @@
+### Rで、パッケージとデータ/パッケージインストーラにパッケージの一覧が出ない
+
+Rを開いて、下記のコマンドを一行づつ実行してください
+
+```
+install.packages(c("coop", "dendextend", "gplots", "ggnewscale", "ggridges", "ggupset", "rgl", "Rtsne", "umap"), dependencies = TRUE)
+
+if (!require("BiocManager", quietly = TRUE)) { install.packages("BiocManager") }
+
+BiocManager::install(c("edgeR", "topGO", "Rgraphviz", "AnnotationHub", "clusterProfiler", "GOSemSim"))
+
+BiocManager::install(c("GenomeInfoDbData", "org.Mm.eg.db", "org.Sc.sgd.db"))
+```
+途中で
+
+```
+Update all/some/none? [a/s/n]:
+```
+
+と聞かれたときは、a を押す（all）
+
+
 ### samtools flags した時に一番前に出る数字
 ```
 samtools flags 83
