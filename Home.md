@@ -49,9 +49,10 @@ The copyright of the lecture materials belongs to the National Institute for Bas
 
 ### サンプルデータ
 
+(7/30 11:30追記) サンプルデータをアップロードいたしました。聴講生の方はzipファイルをダウンロードしていただき、デスクトップにgitcフォルダを置いてください。<br>
 (7/26 11:30追記) 資料調整に伴い、現在準備中です。前日までにアップロードいたします。
 
-* [[sample_data|]]
+* [[sample_data|https://www.nibb.ac.jp/gitc/dataset/gitc202407.html]]
 
 ## よくある質問
 * [[FAQ|FAQ]]
