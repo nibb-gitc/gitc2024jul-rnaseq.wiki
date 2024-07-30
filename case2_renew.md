@@ -160,6 +160,8 @@ cutadapt \
 --minimum-length $MINCUT \
 -o $OUTPUT1 \
 $INPUT1
+
+done
 ```
 
 ## Mapping with hisat2
