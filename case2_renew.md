@@ -100,7 +100,7 @@ Software
 * edgeR (installed)
 * multiqc (installed)
 
-### preprocessing
+## preprocessing
 
 adapter配列の残存やシーケンスクオリティーの画一化のためにcutadaptにかける。
 
