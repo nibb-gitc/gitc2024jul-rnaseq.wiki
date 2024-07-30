@@ -9,12 +9,12 @@
 ### RNA-seq基礎 3
 * [[ex301]] -- data import and visualization
 * [[ex302]] -- MA plot
-* [[ex303]] -- Volcano plot [shige][確認中]
+* [[ex303]] -- Volcano plot
 
 ### RNA-seq解析パイプライン transcript-based (4) and genome-based (5) pipeline
 * [[ex401]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon
 * [[ex402.v2]] -- edgeR: Differential expression analysis (classic) [updated]
-* [[ex403.v2]] -- [advanced] edgeR (linear model) [shige] [updated]
+* [[ex403.v2]] -- [advanced] edgeR (linear model) [updated]
 * [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting)
 
 ### 多変量解析 6
