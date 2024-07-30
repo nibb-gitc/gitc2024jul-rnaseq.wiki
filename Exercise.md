@@ -36,7 +36,6 @@
 ## 実戦演習
 
 * [[case1]] -- transcript-based RNA-seq, pair-wise comparison. (salmon/edgeR )  [shige][確認中]
-* ~~[[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)  [Yamaguchi][確認？]~~
 * [[case2_renew]] -- genome-based RNA-seq analysis (Cutadapt/HISAT2/StringTie/edgeR workflow)
 * [[case3]] -- transcript-based RNA-seq, multivariate analysis of three samples including clustering (salmon/edgeR )   [shige][確認中]
 * [[case4]] -- Annotate Trinity assembly using BLAST [shige][確認中]
