@@ -1,6 +1,6 @@
 ### Rで、パッケージとデータ/パッケージインストーラにパッケージの一覧が出ない
 
-Rを開いて、下記のコマンドを一行づつ実行してください
+Rを開いて、下記のコマンドを一行づつ実行する
 
 ```
 install.packages(c("coop", "dendextend", "gplots", "ggnewscale", "ggridges", "ggupset", "rgl", "Rtsne", "umap"), dependencies = TRUE)
@@ -19,6 +19,7 @@ Update all/some/none? [a/s/n]:
 
 と聞かれたときは、a を押す（all）
 
+---
 
 ### samtools flags した時に一番前に出る数字
 ```
