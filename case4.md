@@ -68,7 +68,7 @@ $ blastx -query Trinity_Daikon.fasta -db TAIR10.pep -num_threads 4 \
 less などで blastx_results.txt の中身を確認しておこう。
 
 一つのqueryに対し複数のヒットが記録されているのがわかる。下流の解析を簡単にするために、トップヒットのみを抽出する。
-そのためにsortコマンドを駆使する（内山先生の講義資料のp14[BLASTタブ区切り出力からのベストヒット抽出]を参照）(https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/8_GO%E8%A7%A3%E6%9E%90.pdf)。
+そのためにsortコマンドを駆使する（内山先生の講義資料のp14[BLASTタブ区切り出力からのベストヒット抽出]を参照）[https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/8_GO%E8%A7%A3%E6%9E%90.pdf]。
 
 ```
 sort -k1,1 -s -u blastx_results.txt > blastx_results_tophit.txt
