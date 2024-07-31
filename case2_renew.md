@@ -351,7 +351,7 @@ MSTRG.5|AT1G01070                 39                 23
 
 group <- c(rep("cont", 3), rep("Fe_deficiency", 3))
 D <- DGEList(dat, group=group)
-D <- calcNormFactors(D)
+D <- calcNormFactors(D)       #(注：edgeRのバージョンが３系のケース、4系ならnormLibSizesを使う。)
 D <- estimateCommonDisp(D)
 D <- estimateTagwiseDisp(D)
 
