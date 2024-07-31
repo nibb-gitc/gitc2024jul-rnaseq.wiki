@@ -35,17 +35,13 @@ $ fastq-dump SRR13253055.sra
 $ fastq-dump SRR13253056.sra
 $ fastq-dump SRR13253057.sra
 ```
-
-以下のfastqファイルが得られる。
-
-76baseのsingle readのデータである。
-
 SRR13253052-SRR13253054の3サンプルがcontrolとなる、PplusFeplus39hoursの条件 3反復。
 
 SRR13253055-SRR13253057の3サンプルがFe欠乏処理したものとなる、PplusFeminus39hoursの条件 3反復。
 
 seqkit statsで以下のstatisticsが確認出来る。
 
+以下のfastqファイルが得られていること、76baseのsingle readのデータであることが分かる。
 ```
 file               format  type    num_seqs        sum_len  min_len  avg_len  max_len  Q1  Q2  Q3  sum_gap  N50  Q20(%)  Q30(%)  GC(%)
 SRR13253052.fastq  FASTQ   DNA   47,808,882  3,633,475,032       76       76       76  76  76  76        0   76   92.56   89.35  44.93
