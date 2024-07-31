@@ -431,6 +431,11 @@ heatmap.2(as.matrix(logcpm.top200), col=heatmapColors, scale="row", trace="none"
 
 ## Revision History
 
+### 2024-7-31
+* 動作確認 on bias5 (salmon: ver 1.10.0; edgeR: 4.2.1)
+* 新しい、edgeR 4系に対応
+* glmFit / glmLRT から、glmQLFit / glmQLFTest に変更した。
+
 ### 2023-2-25
 
 * 動作確認 on bias5
