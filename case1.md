@@ -368,6 +368,10 @@ plotMDS(D)
 
 ## Revision History
 
+### 2024-7-31
+
+* 動作確認 on bias5 (salmon: v1.10.0; )
+
 ### 2024-2-26
 
 * decoy-aware indexについての記述と、その解析方法について[[case1-supp]]を追加。
