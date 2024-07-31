@@ -284,6 +284,8 @@ DRR168793  2D2L   362166    0.9036133
 DRR168794  2D2L   316781    0.9020538
 ```
 
+注）新しい、edgeR ver.4系では、calcNormFactors　の代わりに、normLibSizes　を使う。下方互換性のため、ver4でもcalcNormFactorsは使える。
+
 ## MDS plot
 
 MDS plot はサンプル間の関係性を可視化する。これは unsupervised clustering（教師なしクラスタリング）の一種である。replicatesどうしが近くにクラスタリングされることが期待される。MDS plot は実験の妥当性の評価にも有用である。edgeRでは plotMDSコマンドでMDS plotを簡単に描くことができる。
@@ -319,40 +321,40 @@ attr(,"contrasts")$treat
 [1] "contr.treatment"
 
 > dat <- estimateDisp(dat, design)
-> fit <- glmFit(dat, design)
-> lrt <- glmLRT(fit, coef=2:3)
+> fit <- glmQLFit(dat, design)
+> qlf <- glmQLFTest(fit, coef=2:3)
 ```
 
 計算結果を確認しよう。
 ```R
-topTags(lrt)
+topTags(qlf)
 ```
 
 結果を変数に格納しておく。
 ```R
->lrt.fdr.sorted <- topTags(lrt, n=nrow(dat))$table
->head(lrt.fdr.sorted)
-            logFC.treat2D2L logFC.treat4D   logCPM       LR        PValue
-AT2G34430.1       10.252806     4.7295971 10.39740 1420.588 3.336590e-309
-AT1G29920.1        8.222714     2.7541707 10.55323 1407.571 2.237546e-306
-AT5G54770.1        6.772546     1.4471102 10.48549 1286.315 4.789058e-280
-AT3G54890.1        5.154651    -0.2047852 11.18844 1256.429 1.478856e-273
-AT1G29910.1        6.109503     1.3994140 10.77439 1200.277 2.307560e-261
-AT2G34420.1        5.377648     1.3224578 12.23333 1174.850 7.664842e-256
-                      FDR
-AT2G34430.1 9.109558e-305
-AT1G29920.1 3.054473e-302
-AT5G54770.1 4.358362e-276
-AT3G54890.1 1.009393e-269
-AT1G29910.1 1.260020e-257
-AT2G34420.1 3.487758e-252
+>qlf.fdr.sorted <- topTags(qlf, n=nrow(dat))$table
+> head(qlf.fdr.sorted)
+            logFC.treat2D2L logFC.treat4D   logCPM        F       PValue
+AT1G29920.1        8.223772     2.7566451 10.55372 750.2767 4.230203e-89
+AT2G34430.1       10.253269     4.7328843 10.39800 725.4875 7.068775e-89
+AT5G54770.1        6.773413     1.4478693 10.48593 720.6699 1.240941e-87
+AT3G54890.1        5.154824    -0.2040862 11.18886 718.1154 1.612688e-87
+AT1G29910.1        6.110510     1.4008557 10.77488 670.7820 4.068330e-85
+AT2G34420.1        5.378926     1.3228801 12.23381 627.5237 8.614570e-83
+                     FDR
+AT1G29920.1 9.649585e-85
+AT2G34430.1 9.649585e-85
+AT5G54770.1 1.100740e-83
+AT3G54890.1 1.100740e-83
+AT1G29910.1 2.221471e-81
+AT2G34420.1 3.919916e-79
 ```
 
 DEG遺伝子はいくつあるだろうか？
 
 ```R
-sum(lrt.fdr.sorted$FDR < 0.05)
-sum(lrt.fdr.sorted$FDR < 0.01)
+sum(qlf.fdr.sorted$FDR < 0.05)
+sum(qlf.fdr.sorted$FDR < 0.01)
 ```
 
 ## 多変量解析
@@ -364,7 +366,7 @@ MDS plot でサンプル間の関係性を可視化することができたが�
 ここではDEG遺伝子のみを使って、サンプルの階層的クラスタリングを行う。
 
 ```R
-deg <- subset(lrt.fdr.sorted, lrt.fdr.sorted$FDR<0.01)
+deg <- subset(qlf.fdr.sorted, qlf.fdr.sorted$FDR<0.01)
 logcpm <- cpm(dat, prior.count=1, log=TRUE)
 logcpm.deg <- logcpm[rownames(deg), ]
 d2 <- as.data.frame(t(logcpm.deg))
