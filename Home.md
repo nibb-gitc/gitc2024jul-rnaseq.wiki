@@ -29,13 +29,16 @@
 
 * [[演習環境への移動(Move to an exercise environment)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/documents/%E6%BC%94%E7%BF%92%E7%92%B0%E5%A2%83%E3%81%B8%E3%81%AE%E7%A7%BB%E5%8B%95.pdf]]
 * 0. [[Introduction|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/0_GITC2407-overview.pdf]]
+  * Errataあり [Errata](https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/Errata)
 * 1. [[NGS 基本フォーマットとツール (NGS Basic Formats and Tools, reviewing the last lecture + supplement)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/1_NGS_advanced_202407.pdf]]
 * 2. [[NGS 基本ツール：IGV (NGS basic tools: IGV)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/2_NGS%E5%8F%AF%E8%A6%96%E5%8C%96%E3%83%84%E3%83%BC%E3%83%ABIGV.pdf]]
+  * Errataあり [Errata](https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/Errata)
 * 3. [[RNA-seq の解析パイプライン：基礎 (RNA-seq analysis pipeline: Basics)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/3_GITC2024Jul-RNAseqPLbasic_HO_SS24223a.pdf]]
 * 4. [[RNA-seq：トランスクリプトベース (RNA-seq analysis pipeline: Transcript-based)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/4_GITC2024Jul-RNAseqTranscriptBased_SS_240724a.pdf]]
 * 5. [[RNA-seq：ゲノムベース (RNA-seq analysis pipeline: Genome-based)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/5_RNA-Seq%20genome%20base.pdf]]
 * 6. [RNA-seq：_de novo_ & single cell (RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/6_GITC2024Jul-RNAseqDeNovo_SS_240724a.pdf)
 * 7. [[多変量解析 (Multivariate analysis)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/7_NIBB_training_course_2024Aug_MS_p-h_v1.pdf]]
+  * Errataあり [Errata](https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/Errata)
 * 8. [[Gene Ontology 解析|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/8_GO%E8%A7%A3%E6%9E%90.pdf]]
 
 
