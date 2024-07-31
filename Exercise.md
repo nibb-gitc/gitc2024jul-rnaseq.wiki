@@ -25,7 +25,7 @@
 
 ### RNA-seq解析パイプライン _de_ _novo_ 7
 * [[ex701]] -- Trinity _de_ _novo_ assembly
-* [[ex702]] -- BUSCO 練習 [shige][確認中]
+* [[ex702]] -- BUSCO 練習
 * [[ex703]] -- BUSCO によるtranscritomeの評価 [shige][確認中]
 
 ### アノテーションやGene Ontology解析 8
