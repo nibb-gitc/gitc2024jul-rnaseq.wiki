@@ -16,3 +16,8 @@
 誤　）　　ls data
 正）　　ls gitc
 ```
+
+## IGV
+* 欠けていたデータ
+> * [[illumina_ex_B2_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B2_Read_bowtie2.mate.sort.bam)]
+> * [[illumina_ex_B4_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B4_Read_bowtie2.mate.sort.bam)]
