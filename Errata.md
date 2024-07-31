@@ -18,6 +18,12 @@
 ```
 
 ## IGV
-* 欠けていたデータ
-> * [[illumina_ex_B2_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B2_Read_bowtie2.mate.sort.bam)]
-> * [[illumina_ex_B4_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B4_Read_bowtie2.mate.sort.bam)]
+* 欠けていたデータ： Download raw file ボタンからダウンロードして、gitc/data/KY/IGV に置く
+> * [illumina_ex_B2_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B2_Read_bowtie2.mate.sort.bam)
+> * [illumina_ex_B4_Read_bowtie2.mate.sort.bam](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/illumina_ex_B4_Read_bowtie2.mate.sort.bam)
+<br><br>
+* テキスト　40ページ目
+```
+カブトムシアセンブル結果の以下fastaファイルを読み込む
+誤）　File -> Load from file
+正） Genomes -> Load Genome from file
