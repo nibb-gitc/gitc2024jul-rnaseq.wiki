@@ -39,7 +39,8 @@
         * topGO
         * Rgraphviz
         * AnnotationHub
-        * clusterProfiler<br>
+        * clusterProfiler
+        * GOSemSim<br>
       * BioManager パッケージ （[インストールで困ったら](R_Package_Install) を参照）：
         * GenomeInfoDbData
         * org.Mm.eg.db
