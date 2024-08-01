@@ -1,5 +1,5 @@
 ## 多変量解析テキストおよび演習問題
-* ex601 - 603に使用するデータおよびスクリプトの差し替えが必要です。以下をこちらからダウンロードして使用してください。t-SNE、に使用するRオブジェクトはDropboxからダウンロードしてください（ファイルサイズが大きいため）。
+* ex601 - 604に使用するデータおよびスクリプトの差し替えが必要です。以下をこちらからダウンロードして使用してください。t-SNE、に使用するRオブジェクトはDropboxからダウンロードしてください（ファイルサイズが大きいため）。
 また、スクリプトファイルに関してはGithubにアップロードする都合上、拡張子を.Rから.txtに変更しています。
 
 > * [Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt](https://github.com/user-attachments/files/16423417/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt)
