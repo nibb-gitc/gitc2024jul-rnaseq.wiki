@@ -37,7 +37,7 @@
 * 4. [[RNA-seq：トランスクリプトベース (RNA-seq analysis pipeline: Transcript-based)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/4_GITC2024Jul-RNAseqTranscriptBased_SS_240724a.pdf]]
 * 5. [[RNA-seq：ゲノムベース (RNA-seq analysis pipeline: Genome-based)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/5_RNA-Seq%20genome%20base.pdf]]
 * 6. [RNA-seq：_de novo_ & single cell (RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/6_GITC2024Jul-RNAseqDeNovo_SS_240731.pdf) (2024/08/01 12:00差し替え)
-  * 6. [RNA-seq：_de novo_ & single cell (RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/6_GITC2024Jul-RNAseqDeNovo_SS_240724a.pdf) (差し替え前)
+  * 1. [RNA-seq：_de novo_ & single cell (RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/6_GITC2024Jul-RNAseqDeNovo_SS_240724a.pdf) (差し替え前)
 * 7. [[多変量解析 (Multivariate analysis)|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/7_NIBB_training_course_2024Aug_MS_p-h_v1.pdf]]
   * Errataあり [Errata](https://github.com/nibb-gitc/gitc2024jul-rnaseq/wiki/Errata)
 * 8. [[Gene Ontology 解析|https://github.com/nibb-gitc/gitc2024jul-rnaseq/blob/main/textbook/8_GO%E8%A7%A3%E6%9E%90.pdf]]
