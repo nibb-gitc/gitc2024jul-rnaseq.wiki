@@ -154,7 +154,7 @@ $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2
 salmon quantmerge の使い方
 
 ```
-salmon quant merge --column numreads -o OUTPUT --quants DIR1 DIR2 ...
+salmon quantmerge --column numreads -o OUTPUT --quants DIR1 DIR2 ...
 ```
 * --column : どのカラムのデータを抽出するか。今回 NumReads を抽出するので明示的に指定する必要がある。
 * -o : 出力結果ファイルの名前
