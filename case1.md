@@ -1,6 +1,6 @@
 # Case study 1: Transcript-based RNA-seq pipeline
 
-last updated: Feb 26, 2024
+last updated: August 1, 2024
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
